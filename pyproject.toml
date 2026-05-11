@@ -1,0 +1,29 @@
+[project]
+name = "themis-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "catboost>=1.2.10",
+    "dj-database-url>=3.1.2",
+    "django>=6.0.5",
+    "gunicorn>=25.3.0",
+    "joblib>=1.5.3",
+    "mlflow>=3.12.0",
+    "numpy>=2.4.4",
+    "pandas>=2.3.3",
+    "psycopg[binary]>=3.3.4",
+    "python-decouple>=3.8",
+    "scikit-learn>=1.8.0",
+    "sphinx>=9.1.0",
+    "whitenoise>=6.12.0",
+    "xgboost>=3.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.3.1",
+    "jupyter>=1.1.1",
+    "ruff>=0.15.12",
+]
