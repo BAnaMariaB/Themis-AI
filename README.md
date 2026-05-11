@@ -1,61 +1,154 @@
 # Themis-AI: Developer Salary Prediction Web App
 Salary Predictore deployed as a web app
+
 ## Project Overview
-Themis-AI is a machine learning project designed to predict yearly developer salaries using real-world survey data from the Stack Overflow Developer Survey. The project combines a complete machine learning workflow with a Django web application, making it suitable both as a data science prototype and as a deployment-ready web app.
-The project follows a production-oriented structure with separated data preparation, feature engineering, model training, inference, documentation, and web application components.
-## Objective
-The main objective of this project is to build a salary prediction system capable of estimating a developer’s yearly compensation based on professional, educational, geographical, and workplace-related information.
-The final system aims to:
-- analyze salary patterns in developer survey data;
-- identify important salary-related factors;
-- compare multiple regression models;
-- select the best-performing model;
-- save the final model for production use;
-- integrate the model into a Django web application.
-## Dataset
-The project uses a Stack Overflow Developer Survey dataset stored locally as:
+
+Themis-AI is a machine learning project designed to predict yearly developer salaries using real-world survey data from the Stack Overflow Developer Survey.
+
+The project combines:
+- exploratory data analysis,
+- machine learning model comparison,
+- production-oriented ML pipelines,
+- and a Django web application for deployment.
+
+The project follows a production-ready structure with separated:
+- data preparation,
+- feature engineering,
+- model training,
+- inference,
+- and deployment components.
+
+---
+
+# Project Objective
+
+The goal of this project is to build a machine learning system capable of predicting developer yearly salaries based on:
+- professional experience,
+- education level,
+- employment status,
+- developer role,
+- organization size,
+- remote work status,
+- geographic location,
+- and industry.
+
+The final objective is to deploy the trained model inside a Django web application where users can input professional information and receive salary predictions.
+
+---
+
+# Dataset
+
+The project uses the Stack Overflow Developer Survey dataset.
+
+Dataset location:
+
 ```text
 data/raw/results.csv
+```
 
-The dataset contains:
+Dataset characteristics:
 
+```text
 49,191 rows
 172 columns
+```
 
-The prediction target is:
+Target variable:
 
+```text
 ConvertedCompYearly
+```
 
-This variable represents the respondent’s yearly compensation converted into a common currency.
+This variable represents yearly developer compensation converted into a common currency.
 
-Main Findings
+---
 
-Exploratory data analysis showed that developer salaries are influenced by several major factors.
+# Main Findings
 
-Work experience has a generally positive relationship with salary, but the relationship is noisy and not strictly linear. Geography appears to be one of the strongest salary predictors, with developers in the United States, Canada, and the United Kingdom reporting much higher median salaries than developers in countries such as India, Brazil, and Ukraine.
+## 1. Geography Strongly Influences Salary
 
-Remote work status also showed a strong relationship with salary. Fully remote developers reported higher median salaries than hybrid or fully in-person workers. Education level was also associated with compensation, although the effect was less extreme than geography or remote work.
+Country was identified as one of the strongest predictive features.
 
-Models Tested
+Developers located in:
+- United States
+- Canada
+- United Kingdom
+- Germany
 
-Four regression models were trained and evaluated:
+reported significantly higher salaries than developers located in:
+- India
+- Brazil
+- Ukraine
 
-Model	MAE	RMSE	R²
-CatBoost	26,442	38,862	0.5729
-XGBoost	27,170	39,764	0.5529
-Linear Regression	27,635	40,363	0.5393
-Random Forest	29,714	42,354	0.4927
+---
 
-CatBoost achieved the best overall performance and was selected as the final production model.
+## 2. Remote Work Correlates With Higher Compensation
 
-Why CatBoost Was Selected
+Fully remote developers reported the highest median salaries.
 
-CatBoost was chosen because it performed best across all evaluation metrics and handles categorical variables efficiently. This is important because the dataset contains many categorical survey variables such as country, education level, developer role, remote work status, and industry.
+Fully in-person workers reported the lowest salaries.
 
-Unlike models that require extensive one-hot encoding, CatBoost can work directly with categorical features after basic preprocessing. This makes it especially suitable for structured tabular datasets such as developer survey data.
+This suggests that remote work increases access to higher-paying international opportunities.
 
-Project Structure
+---
 
+## 3. Experience Positively Impacts Salary
+
+Professional experience demonstrated a clear positive relationship with yearly compensation.
+
+However, the relationship is noisy and not strictly linear, indicating that:
+- specialization,
+- geography,
+- and company characteristics
+
+also strongly influence compensation.
+
+---
+
+## 4. Higher Education Generally Improves Compensation
+
+Higher educational attainment generally corresponded to higher salaries.
+
+Respondents holding:
+- professional degrees,
+- master’s degrees,
+- bachelor’s degrees
+
+reported higher median salaries than respondents with lower educational attainment.
+
+---
+
+# Models Evaluated
+
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| CatBoost | 26,442 | 38,862 | 0.5729 |
+| XGBoost | 27,170 | 39,764 | 0.5529 |
+| Linear Regression | 27,635 | 40,363 | 0.5393 |
+| Random Forest | 29,714 | 42,354 | 0.4927 |
+
+---
+
+# Final Model Selection
+
+## Selected Model: CatBoost Regressor
+
+CatBoost achieved the best overall performance.
+
+Reasons for selecting CatBoost:
+- strongest R² score,
+- lowest prediction errors,
+- native handling of categorical variables,
+- excellent performance on tabular survey datasets,
+- reduced preprocessing requirements.
+
+CatBoost was therefore selected as the final production model for deployment.
+
+---
+
+# Project Structure
+
+```text
 Themis-AI/
 ├── data/
 │   ├── raw/
@@ -99,68 +192,68 @@ Themis-AI/
 ├── manage.py
 ├── pyproject.toml
 ├── uv.lock
-├── .env.example
-├── .env.prod.example
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
+```
 
-Notebooks
+---
 
-1. Exploratory Prototype Notebook
+# Notebooks
 
+## 1. Exploratory Prototype Notebook
+
+```text
 notebooks/01_salary_prediction_prototype.ipynb
+```
 
-This notebook contains the exploratory data science workflow.
+This notebook contains:
+- exploratory data analysis,
+- salary distribution analysis,
+- missing value analysis,
+- feature exploration,
+- model experimentation,
+- and model comparison.
 
-It includes:
+---
 
-* data loading;
-* target variable analysis;
-* missing value analysis;
-* salary outlier filtering;
-* salary distribution visualization;
-* salary by experience analysis;
-* salary by education analysis;
-* salary by remote work analysis;
-* salary by country analysis;
-* model training;
-* model comparison;
-* final model selection.
+## 2. Production Pipeline Notebook
 
-2. Production Pipeline Notebook
-
+```text
 notebooks/02_salary_prediction_production_pipeline.ipynb
+```
 
-This notebook simplifies the exploratory workflow into a cleaner production-oriented pipeline.
+This notebook simplifies the exploratory workflow into a production-oriented machine learning pipeline.
 
-It includes:
+Main tasks:
+- load data,
+- clean target variable,
+- preprocess features,
+- train final CatBoost model,
+- evaluate performance,
+- save model artifacts,
+- save feature metadata.
 
-* loading the dataset;
-* selecting final features;
-* cleaning the salary target;
-* preparing numerical and categorical features;
-* training the final CatBoost model;
-* evaluating the model;
-* saving the trained model;
-* saving feature metadata;
-* testing a single prediction.
+Generated artifacts:
 
-The production notebook generates:
-
+```text
 models/salary_catboost_model.joblib
 models/feature_metadata.json
+```
 
-Selected Features
+---
 
-The final model uses the following features.
+# Final Features Used
 
-Numerical Features
+## Numerical Features
 
+```text
 WorkExp
 YearsCode
+```
 
-Categorical Features
+## Categorical Features
 
+```text
 Age
 EdLevel
 Employment
@@ -169,200 +262,232 @@ OrgSize
 RemoteWork
 Country
 Industry
+```
 
-Target Variable
+## Target Variable
 
+```text
 ConvertedCompYearly
+```
 
-The salary target is log-transformed during training using:
+The target was log-transformed during training using:
 
+```python
 np.log1p(ConvertedCompYearly)
+```
 
-Predictions are converted back to the original salary scale using:
+Predictions are converted back using:
 
-np.expm1(prediction)
+```python
+np.expm1(predictions)
+```
 
-Setup Instructions
+---
 
-1. Clone the Repository
+# Setup Instructions
 
-git clone <your-repository-url>
+## 1. Clone Repository
+
+```bash
+git clone <repository-url>
 cd Themis-AI
+```
 
-2. Create and Activate Virtual Environment
+---
 
+## 2. Create Virtual Environment
+
+```bash
 uv venv
 source .venv/bin/activate
+```
 
-3. Install Dependencies
+---
 
+## 3. Install Dependencies
+
+```bash
 uv sync
+```
 
-If dependencies need to be added manually:
+If needed manually:
 
-uv add django pandas numpy scikit-learn matplotlib joblib catboost xgboost mlflow gunicorn whitenoise python-decouple dj-database-url psycopg[binary] sphinx
+```bash
+uv add django pandas numpy scikit-learn matplotlib joblib catboost xgboost mlflow gunicorn whitenoise python-decouple dj-database-url psycopg[binary]
+```
 
 Development tools:
 
-uv add --dev ruff black jupyter
+```bash
+uv add --dev black ruff jupyter
+```
 
-4. Create Environment File
+---
 
-Create a local .env file:
+## 4. Configure Environment Variables
 
+Create local environment file:
+
+```bash
 cp .env.example .env
+```
 
-Example local .env:
+Example:
 
-SECRET_KEY=change-this-to-a-long-random-secret-key
+```env
+SECRET_KEY=change-this-secret-key
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
+```
 
-Running the Notebooks
+---
 
-Start Jupyter:
+# Running Jupyter Notebooks
 
+```bash
 uv run jupyter notebook
+```
 
-Then open:
+Open:
+- `01_salary_prediction_prototype.ipynb`
+- `02_salary_prediction_production_pipeline.ipynb`
 
-notebooks/01_salary_prediction_prototype.ipynb
-notebooks/02_salary_prediction_production_pipeline.ipynb
+---
 
-Running the Django App
+# Running Django Development Server
 
 Apply migrations:
 
+```bash
 uv run python manage.py migrate
+```
 
-Start the development server:
+Start server:
 
+```bash
 uv run python manage.py runserver
+```
 
 Open:
 
+```text
 http://127.0.0.1:8000/
+```
 
-Production-Style Local Server
+---
 
-For a production-style local test, use Gunicorn instead of Django’s development server:
+# Running Production-Style Server
 
+```bash
 uv run gunicorn salary_project.wsgi:application --bind 0.0.0.0:8000
+```
 
-Static Files
+---
 
-Collect static files with:
+# Static Files
 
+Collect static files:
+
+```bash
 uv run python manage.py collectstatic
+```
 
-Generated static files are stored in:
+Generated static files:
 
+```text
 staticfiles/
+```
 
-This folder should not be committed to Git.
+This folder should not be committed.
 
-Code Quality
+---
 
-This project uses Ruff and Black for code quality and formatting.
+# Code Quality
 
 Run Ruff:
 
+```bash
 uv run ruff check .
+```
 
 Run Black:
 
-uv run black .
-
-Git and Versioning
-
-The project uses Git and GitHub for versioning and collaboration.
-
-The repository should track:
-
-source code
-notebooks
-configuration examples
-model training scripts
-documentation
-
-The repository should not track:
-
-.env
-db.sqlite3
-__pycache__/
-staticfiles/
-data/raw/
-data/processed/
-large model artifacts if not required
-
-Reproducibility
-
-Dependency management is handled with uv.
-
-Important files:
-
-pyproject.toml
-uv.lock
-.python-version
-
-These files help ensure that all team members use the same Python environment and package versions.
-
-Deployment Plan
-
-The project is designed to be deployment-ready with Django, Gunicorn, WhiteNoise, and environment-based settings.
-
-The recommended deployment path is:
-
-Django app
-↓
-Gunicorn production server
-↓
-Docker container
-↓
-Azure App Service or Azure Container Apps
-
-Kubernetes is not currently necessary for this project because the app is small and does not yet require complex orchestration.
-
-Future Work
-
-Next development steps include:
-
-1. Convert the production notebook into reusable Python scripts.
-2. Implement src/models/train_model.py.
-3. Implement src/models/predict_model.py.
-4. Connect the saved CatBoost model to the Django prediction form.
-5. Improve frontend styling.
-6. Add MLflow experiment tracking.
-7. Add feature importance analysis.
-8. Add SHAP explainability.
-9. Add Docker support.
-10. Deploy the app to Azure.
-
-Current Status
-
-The project currently includes:
-
-* Django project setup;
-* uv dependency management;
-* production-ready project structure;
-* exploratory salary prediction notebook;
-* production pipeline notebook;
-* trained CatBoost model;
-* saved feature metadata;
-* initial Django app structure;
-* deployment-oriented settings with environment variables.
-
-Final Conclusion
-
-This project demonstrates a complete machine learning workflow for developer salary prediction. The exploratory analysis identified geography, remote work status, experience, and education as important salary-related factors. Multiple regression models were tested, and CatBoost achieved the best overall performance.
-
-The project is now ready to move from notebook-based experimentation into production code and Django web application integration.
-
-Then save and run:
 ```bash
-git status
+uv run black .
+```
 
-Then commit:
+---
 
-git add .
-git commit -m "Add salary prediction project setup and documentation"
+# Reproducibility
+
+The project uses:
+- `uv`
+- `pyproject.toml`
+- `uv.lock`
+
+to ensure reproducible environments and dependency management.
+
+---
+
+# Deployment Plan
+
+Planned deployment architecture:
+
+```text
+Django App
+↓
+Gunicorn
+↓
+Docker
+↓
+Azure App Service / Azure Container Apps
+```
+
+Kubernetes is currently unnecessary because the application is relatively small and does not require orchestration scaling.
+
+---
+
+# Future Improvements
+
+Planned next steps:
+1. Convert notebook logic into reusable Python scripts.
+2. Integrate CatBoost model into Django views.
+3. Improve frontend UI.
+4. Add MLflow experiment tracking.
+5. Implement SHAP explainability.
+6. Add Docker support.
+7. Deploy to Azure.
+8. Optimize CatBoost hyperparameters.
+9. Add API endpoints.
+10. Implement feature importance dashboards.
+
+---
+
+# Current Status
+
+Current project state:
+- Django project initialized
+- uv dependency management configured
+- exploratory ML notebook completed
+- production pipeline notebook completed
+- CatBoost model trained and serialized
+- feature metadata exported
+- Django project structure prepared for deployment
+
+---
+
+# Final Conclusion
+
+This project demonstrates a complete end-to-end machine learning workflow for developer salary prediction.
+
+The exploratory analysis identified:
+- geography,
+- remote work status,
+- experience,
+- and education
+
+as major salary-related factors.
+
+Multiple regression models were evaluated, with CatBoost achieving the strongest performance.
+
+The project is now transitioning from notebook experimentation into production-oriented Django integration and deployment.
